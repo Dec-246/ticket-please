@@ -1,3 +1,40 @@
+# How To Run
+
+## APP/ project
+
+```bash
+composer run setup   # first time only
+composer run dev
+```
+
+
+## MySQL
+
+MySQL (needs a `ticket_please` database, see `.env`):
+
+```bash
+brew services start mysql
+mysql -u root -e "CREATE DATABASE IF NOT EXISTS ticket_please"
+php artisan migrate
+```
+
+
+## API
+
+API (`POST`, header `Accept: application/json`):
+
+```bash
+curl -X POST http://localhost:8000/api/login \
+  -H "Accept: application/json" \
+  -d "email=test@example.com" -d "password=password123"
+```
+
+`/api/register` is called the same way.
+
+
+
+
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">
