@@ -10,8 +10,8 @@ use Illuminate\Support\Facades\Route;
 // Universal Resource Locator
 // resource: tickets, users, contracts
 
-
-Route::apiResource('tickets', TicketController::class);
+// authenticated users can access tickets endpoint (done by using auth:Sanctum. requests must include sanctum token)
+Route::middleware('auth:sanctum')->apiResource('tickets', TicketController::class);
 
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
